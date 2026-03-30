@@ -7,9 +7,11 @@ const PORT = process.env.PORT || 3000;
 app.get("/news", async (req, res) => {
   try {
     const response = await fetch(
-      `https://newsapi.org/v2/top-headlines?country=in&apiKey=${process.env.API_KEY}`
+      `https://newsapi.org/v2/everything?q=trending&sortBy=publishedAt&language=en&apiKey=${process.env.API_KEY}`
     );
+
     const data = await response.json();
+
     res.json(data);
   } catch (error) {
     res.status(500).json({ error: "Error fetching news" });
